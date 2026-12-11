@@ -75,7 +75,7 @@ code{background:#0B1226;padding:2px 6px;border-radius:6px;font-size:12px;directi
   var blobUrl = null;
   function ready(){
     btn.disabled = false;
-    btn.textContent = 'تحميل التطبيق (98 كيلو)';
+    btn.textContent = 'تحميل التطبيق';
   }
   fetch('media-studio-0.1.0.apk.b64', {cache:'no-store'})
     .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.text(); })
