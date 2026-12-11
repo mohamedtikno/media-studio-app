@@ -32,13 +32,13 @@ code{background:#0B1226;padding:2px 6px;border-radius:6px;font-size:12px;directi
     <div class="mark">&#9654;</div>
     <div>
       <h1>ميديا ستوديو</h1>
-      <p class="sub">الإصدار 0.1.0 &middot; أندرويد 7 وأحدث &middot; مجاني</p>
+      <p class="sub">الإصدار 0.2.0 &middot; أندرويد 7 وأحدث &middot; مجاني</p>
     </div>
   </div>
 
   <button class="dl" id="dl" disabled>جاري تجهيز الملف...</button>
   <div id="msg"></div>
-  <div class="meta">SHA-256: c869e10212aeced0d347b4ac23ea6c5df1f40f54e2765c2968ecad8a4f6a89ec</div>
+  <div class="meta">SHA-256: 5ad5e1dc6faa6faaf474c285b9e1d320f2fc4d1b6a52eb81483158fbf41d0608</div>
 
   <h2>طريقة التركيب</h2>
   <ol>
@@ -54,7 +54,7 @@ code{background:#0B1226;padding:2px 6px;border-radius:6px;font-size:12px;directi
       <li class="small">حفظ حالات واتساب: من واتساب افتح الحالة، مشاركة، واختار «ميديا ستوديو». بتتحفظ جوه التطبيق على طول.</li>
       <li class="small">مدير ملفات: إضافة فيديو وصوت وصورة من الموبايل، بحث وفلتر، مفضلة، إعادة تسمية، حفظ في الموبايل.</li>
       <li class="small">مشغل فيديو بملء الشاشة وسرعة وتقديم 10 ثواني، ومشغل صوت بشريط مصغر.</li>
-      <li class="small">تحميل من الروابط المباشرة، والروابط اللي الموقع بيمنع قراءتها بتتحول لمدير التنزيلات في الأندرويد.</li>
+      <li class="small">التحميل من الروابط المباشرة بقى شغال جوه التطبيق لأي لينك، بشريط تقدم وسرعة وإيقاف مؤقت واستكمال، من غير ما يفتح المتصفح.</li>
     </ul>
   </div>
 
@@ -77,7 +77,7 @@ code{background:#0B1226;padding:2px 6px;border-radius:6px;font-size:12px;directi
     btn.disabled = false;
     btn.textContent = 'تحميل التطبيق';
   }
-  fetch('media-studio-0.1.0.apk.b64', {cache:'no-store'})
+  fetch('media-studio-0.2.0.apk.b64', {cache:'no-store'})
     .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.text(); })
     .then(function(txt){
       var clean = txt.replace(/\s+/g, '');
@@ -98,7 +98,7 @@ code{background:#0B1226;padding:2px 6px;border-radius:6px;font-size:12px;directi
     if (!blobUrl) return;
     var a = document.createElement('a');
     a.href = blobUrl;
-    a.download = 'media-studio-0.1.0.apk';
+    a.download = 'media-studio-0.2.0.apk';
     document.body.appendChild(a);
     a.click();
     a.remove();
