@@ -32,13 +32,13 @@ code{background:#0B1226;padding:2px 6px;border-radius:6px;font-size:12px;directi
     <div class="mark">&#9654;</div>
     <div>
       <h1>ميديا ستوديو</h1>
-      <p class="sub">الإصدار 0.2.0 &middot; أندرويد 7 وأحدث &middot; مجاني</p>
+      <p class="sub">الإصدار 0.2.1 &middot; أندرويد 7 وأحدث &middot; مجاني</p>
     </div>
   </div>
 
   <button class="dl" id="dl" disabled>جاري تجهيز الملف...</button>
   <div id="msg"></div>
-  <div class="meta">SHA-256: 6ba391585716cb30b309bed8dea601b7e5ada69172ace528ebf14e689b2f6f4f</div>
+  <div class="meta">SHA-256: 632038da1333d3c458068f8be867c8a0d7a2f98e9f9a2ec940045a6793223183</div>
 
   <h2>طريقة التركيب</h2>
   <ol>
@@ -47,6 +47,16 @@ code{background:#0B1226;padding:2px 6px;border-radius:6px;font-size:12px;directi
     <li>لو ظهر «لأمانك، هاتفك مش مسموح له بتثبيت تطبيقات من هذا المصدر»: اضغط <b>الإعدادات</b>، فعّل السماح، وارجع اضغط <b>تثبيت</b>.</li>
     <li>افتح التطبيق. أول مرة محتاج نت عشان يحمّل واجهته.</li>
   </ol>
+
+
+  <h2>Techno Developer</h2>
+  <div class="card" style="padding:0;overflow:hidden">
+    <img id="cardimg" alt="Techno Developer" style="display:block;width:100%;height:auto;min-height:120px">
+    <div style="padding:14px 16px;text-align:center">
+      <div style="font-size:13px;color:#C7CFE2">&copy; 2026 &mdash; جميع الحقوق محفوظة</div>
+      <div style="font-size:13px;color:#FFD766;margin-top:6px">تصميم وتطوير: أحمد عبد الفتاح &mdash; Techno Developer</div>
+    </div>
+  </div>
 
   <div class="card">
     <h2 style="margin-top:0">اللي جوه النسخة دي</h2>
@@ -77,7 +87,7 @@ code{background:#0B1226;padding:2px 6px;border-radius:6px;font-size:12px;directi
     btn.disabled = false;
     btn.textContent = 'تحميل التطبيق';
   }
-  fetch('media-studio-0.2.0.apk.b64', {cache:'no-store'})
+  fetch('media-studio-0.2.1.apk.b64', {cache:'no-store'})
     .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.text(); })
     .then(function(txt){
       var clean = txt.replace(/\s+/g, '');
@@ -94,11 +104,21 @@ code{background:#0B1226;padding:2px 6px;border-radius:6px;font-size:12px;directi
       btn.textContent = 'تعذر تجهيز الملف';
       msg.textContent = 'حصل خطأ في تحميل الملف. جرّب تحديث الصفحة.';
     });
+  fetch('card.jpg.b64', {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.text(); })
+    .then(function(txt){
+      var clean = txt.replace(/\s+/g,'');
+      var bin = atob(clean), n = bin.length, bytes = new Uint8Array(n);
+      for (var i=0;i<n;i++) bytes[i]=bin.charCodeAt(i);
+      var url = URL.createObjectURL(new Blob([bytes], {type:'image/jpeg'}));
+      document.getElementById('cardimg').src = url;
+    })
+    .catch(function(){});
   btn.addEventListener('click', function(){
     if (!blobUrl) return;
     var a = document.createElement('a');
     a.href = blobUrl;
-    a.download = 'media-studio-0.2.0.apk';
+    a.download = 'media-studio-0.2.1.apk';
     document.body.appendChild(a);
     a.click();
     a.remove();
