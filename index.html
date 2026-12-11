@@ -1,1 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحميل ميديا ستوديو 0.1.0</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#080D1A;color:#E8ECF6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.75}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 48px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.mark{width:56px;height:56px;border-radius:18px;background:#FFC400;color:#080D1A;display:grid;place-items:center;font-size:24px;font-weight:800;flex:none}
+h1{font-size:22px;margin:0}
+.sub{color:#9AA4BC;font-size:13px;margin:2px 0 0}
+.dl{display:block;width:100%;text-align:center;background:#FFC400;color:#080D1A;border:0;font-family:inherit;text-decoration:none;font-weight:800;font-size:17px;padding:17px;border-radius:16px;margin:24px 0 10px;cursor:pointer}
+.dl[disabled]{opacity:.6}
+.meta{color:#9AA4BC;font-size:12px;text-align:center;direction:ltr;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+h2{font-size:16px;margin:30px 0 10px}
+ol{margin:0;padding-inline-start:22px}
+li{margin-bottom:10px}
+.card{background:#101830;border:1px solid #1D2A4A;border-radius:16px;padding:16px 18px;margin-top:14px}
+ul{margin:8px 0 0;padding-inline-start:22px}
+li.small{font-size:14px;color:#C7CFE2}
+code{background:#0B1226;padding:2px 6px;border-radius:6px;font-size:12px;direction:ltr;display:inline-block}
+#msg{font-size:13px;color:#FFD766;text-align:center;margin-top:6px;min-height:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="mark">&#9654;</div>
+    <div>
+      <h1>ميديا ستوديو</h1>
+      <p class="sub">الإصدار 0.1.0 &middot; أندرويد 7 وأحدث &middot; مجاني</p>
+    </div>
+  </div>
 
+  <button class="dl" id="dl" disabled>جاري تجهيز الملف...</button>
+  <div id="msg"></div>
+  <div class="meta">SHA-256: c869e10212aeced0d347b4ac23ea6c5df1f40f54e2765c2968ecad8a4f6a89ec</div>
+
+  <h2>طريقة التركيب</h2>
+  <ol>
+    <li>اضغط زر التحميل فوق. لو المتصفح سأل، اختار «تنزيل».</li>
+    <li>افتح الملف من إشعار التحميل أو من مجلد <code>Download</code>.</li>
+    <li>لو ظهر «لأمانك، هاتفك مش مسموح له بتثبيت تطبيقات من هذا المصدر»: اضغط <b>الإعدادات</b>، فعّل السماح، وارجع اضغط <b>تثبيت</b>.</li>
+    <li>افتح التطبيق. أول مرة محتاج نت عشان يحمّل واجهته.</li>
+  </ol>
+
+  <div class="card">
+    <h2 style="margin-top:0">اللي جوه النسخة دي</h2>
+    <ul>
+      <li class="small">حفظ حالات واتساب: من واتساب افتح الحالة، مشاركة، واختار «ميديا ستوديو». بتتحفظ جوه التطبيق على طول.</li>
+      <li class="small">مدير ملفات: إضافة فيديو وصوت وصورة من الموبايل، بحث وفلتر، مفضلة، إعادة تسمية، حفظ في الموبايل.</li>
+      <li class="small">مشغل فيديو بملء الشاشة وسرعة وتقديم 10 ثواني، ومشغل صوت بشريط مصغر.</li>
+      <li class="small">تحميل من الروابط المباشرة، والروابط اللي الموقع بيمنع قراءتها بتتحول لمدير التنزيلات في الأندرويد.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">حاجات تستاهل تعرفها</h2>
+    <ul>
+      <li class="small">مفيش تحميل من يوتيوب وتيك توك وإنستجرام وفيسبوك وX، وده مقصود لأنه بيخالف شروطهم.</li>
+      <li class="small">كل ملفاتك على موبايلك بس، مفيش حاجة بتترفع لأي سيرفر.</li>
+      <li class="small">التطبيق بيحمّل واجهته من <code>herotk6013233-beep.github.io/media-studio</code>، فأي تحديث للواجهة بيوصلك من غير تثبيت جديد.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('dl');
+  var msg = document.getElementById('msg');
+  var blobUrl = null;
+  function ready(){
+    btn.disabled = false;
+    btn.textContent = 'تحميل التطبيق (98 كيلو)';
+  }
+  fetch('media-studio-0.1.0.apk.b64', {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.text(); })
+    .then(function(txt){
+      var clean = txt.replace(/\s+/g, '');
+      var bin = atob(clean);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var blob = new Blob([bytes], {type:'application/vnd.android.package-archive'});
+      blobUrl = URL.createObjectURL(blob);
+      btn.dataset.size = String(blob.size);
+      ready();
+      msg.textContent = 'الملف جاهز (' + Math.round(blob.size/1024) + ' كيلو).';
+    })
+    .catch(function(e){
+      btn.textContent = 'تعذر تجهيز الملف';
+      msg.textContent = 'حصل خطأ في تحميل الملف. جرّب تحديث الصفحة.';
+    });
+  btn.addEventListener('click', function(){
+    if (!blobUrl) return;
+    var a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = 'media-studio-0.1.0.apk';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    msg.textContent = 'التحميل بدأ. شوف إشعار التحميل في الموبايل.';
+  });
+})();
+</script>
+</body>
+</html>
